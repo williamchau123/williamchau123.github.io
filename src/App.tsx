@@ -1,5 +1,6 @@
-﻿import {ArrowDown, ArrowUpRight, Plus, MapPin, Mail} from 'lucide-react'
-import {Computer} from './Computer'
+﻿import {Harbour, Lighting} from './Harbour'
+import {ArrowDown, ArrowUpRight, Plus, MapPin, Mail} from 'lucide-react'
+import {Coast} from './Coast'
 import '@fontsource-variable/space-grotesk'
 import '@fontsource-variable/manrope'
 import './portfolio.css'
@@ -13,7 +14,7 @@ export default function App(){
  return <>
  <header><a className="logo" href="#home" aria-label="WC. William Chau home">WC<span>.</span></a>
  <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
- <a className="pill" href="/WilliamChau_Resume.pdf">Resume <ArrowUpRight size={18}/></a></nav></header>
+ <a className="pill" href="/WilliamChau_Resume.pdf">Resume <ArrowUpRight size={18}/></a><Lighting/></nav></header>
  <main id="home">
  <section className="hero">
  <div><div className="intro"><span aria-hidden="true">👋</span> Hey, I’m</div>
@@ -21,7 +22,7 @@ export default function App(){
  <p className="role">Full-Stack Web Developer</p>
  <div className="location"><MapPin size={18}/> Vancouver, BC, Canada</div>
  <div className="actions"><a className="pill primary" href="#work">View work <ArrowDown size={19}/></a><a className="pill" href="#contact">Get in touch <ArrowUpRight size={19}/></a></div></div>
- <Computer/>
+ <Coast/><Harbour/>
  </section>
  <section id="work"><h2>Selected work<span>.</span></h2>
  {projects.map(([title,type,description],i)=><details key={title} open={i===0}>
@@ -39,4 +40,3 @@ export default function App(){
  <footer><a href="https://github.com/williamchau123">GitHub ↗</a><a href="https://www.linkedin.com/in/william-chau-798b44193/">LinkedIn ↗</a><a href="#home">Back to top ↑</a></footer></section>
  </main></>
 }
-

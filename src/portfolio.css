@@ -22,10 +22,10 @@ h1{font-size:clamp(76px,10vw,142px);letter-spacing:-.085em;line-height:.88;margi
 .actions a{padding:15px 24px}
 .primary{transform:none;background:#bca5ff;color:inherit;box-shadow:3px 4px #19171e}
 .primary:hover{color:white}
-.computer{padding:0;border:0;background:radial-gradient(#cec6dc 1px,transparent 1.4px) center/19px 19px;cursor:pointer;border-radius:38%;transition:transform .3s}
-.computer svg{display:block;width:100%;overflow:visible}
-.computer:hover{transform:rotate(-2deg) translateY(-5px)}
-.face{animation:enter .3s}
+.coast{padding:0;border:0;background:radial-gradient(#cec6dc 1px,transparent 1.4px) center/19px 19px;cursor:pointer;border-radius:38%;transition:transform .3s}
+.coast svg{display:block;width:100%;overflow:visible}
+.coast:hover{transform:translateY(-4px)}
+.boat{transition:transform 1.4s ease-in-out}
 .stars{animation:float 2s ease-in-out 2 alternate}
 @keyframes enter{from{opacity:0;translate:0 14px}}
 @keyframes wave{to{rotate:25deg}}
@@ -59,7 +59,7 @@ nav .pill{padding:8px;font-size:13px;gap:2px}
 .logo{font-size:28px}
 .hero{grid-template-columns:100%;padding:48px 0 24px}
 h1{font-size:min(21vw,114px)}
-.computer{width:min(100%,460px);margin:28px auto 0}
+.coast{width:min(100%,460px);margin:28px auto 0}
 .actions{margin-top:26px}
 .project{display:block}
 img{width:100%;margin-top:18px}
@@ -69,5 +69,65 @@ section+section{padding:44px 0}
 footer{gap:14px;font-size:14px}
 }
 @media(max-width:380px){nav{font-size:12px}nav svg{display:none}.actions{gap:8px}.actions a{padding:10px}#contact>a{font-size:15px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.computer:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.coast:hover{transform:none}}
 
+
+:root{
+ --distant:#e0d7fc;--snow:#fffdfa;--ridge:#b9a5ee;
+ --city:#67549c;--window:#fff1ba;--sea:#c3d9ed;
+ --sky:#f0e7ff;--accent:#7043c2;
+}
+:root[data-sky=night]{
+ color-scheme:dark;
+ --sun:#fff3cd;--distant:#514481;--snow:#ac9ae3;--ridge:#392e66;
+ --city:#16122f;--window:#ffdf80;--sea:#483e82;
+ --sky:#393061;--accent:#cfb6ff;
+}
+html{overflow-x:clip}
+body{transition:background-color .35s ease-out,color .25s ease-out}
+.lighting{
+ background:transparent;border:1.7px solid;border-radius:50%;color:inherit;
+ width:44px;height:44px;display:grid;place-items:center;cursor:pointer;
+ transition:scale .15s ease-out,background-color .15s ease-out
+}
+.lighting svg{width:21px}
+.lighting:hover{background:#dacaff;color:#19171e}
+.lighting:active,.coast:active{scale:.96}
+.hero{
+ position:relative;isolation:isolate;
+ padding-block:clamp(42px,5vh,70px) clamp(112px,11vw,180px);
+ min-height:calc(100svh - 98px);
+}
+.harbour,.hero:before{
+ position:absolute;bottom:0;width:100vw;left:50%;transform:translateX(-50%);
+ z-index:-1;pointer-events:none
+}
+.hero:before{content:'';height:64%;background:linear-gradient(transparent,var(--sky))}
+.harbour{height:clamp(102px,13.75vw,225px)}
+@media(prefers-reduced-motion:no-preference){.harbour *{transition:fill .35s ease-out,stroke .35s ease-out}}
+#work{border-top:0}
+.coast{transition:scale .15s ease-out,transform .3s cubic-bezier(.2,0,0,1)}
+[data-sky=night] body{background:#19162c;color:#fffaf0}
+[data-sky=night] :is(header,.pill){border-color:#e8ddff}
+[data-sky=night] .location{color:#ded6ec}
+[data-sky=night] :is(span,small,summary:hover,a:hover){color:var(--accent)}
+[data-sky=night] .primary,[data-sky=night] .pill:hover{background:#cbb5ff;color:#17132b}
+[data-sky=night] .primary:hover{background:#dfd1ff}
+[data-sky=night] .coast{background-image:radial-gradient(#8472b0 1px,transparent 1.4px)}
+[data-sky=night] :focus-visible{outline-color:#ffdf80}
+@media(max-width:760px){
+ .hero{min-height:auto;padding-block:44px 84px}
+ .lighting{width:34px;height:34px}
+ .lighting svg{width:17px}
+ nav{gap:2.2vw}
+ .harbour{height:102px}
+}
+@media(max-width:430px){
+ header{height:68px}
+ nav{font-size:12px;gap:2vw}
+ nav .pill{padding:7px;font-size:12px}
+ nav .pill svg{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .lighting:active,.coast:active{scale:1}
+}
