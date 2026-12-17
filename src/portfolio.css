@@ -1,0 +1,73 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:auto;width:min(86%,1190px);background:#fbf9f2;color:#19171e;font:500 17px 'Manrope Variable',sans-serif}
+header,nav,a,.actions,.intro,.location,summary,footer{display:flex;align-items:center;gap:10px}
+header{height:98px;justify-content:space-between;border-bottom:1px solid #19171e}
+nav,footer{gap:clamp(22px,3.4vw,54px)}
+a{width:fit-content;text-decoration:none;color:inherit;font-weight:750;transition:.22s}
+a:hover{color:#6941be}
+.logo,h1,h2,summary,.role{font-family:'Space Grotesk Variable',sans-serif;font-weight:700}
+.logo{font-size:38px;letter-spacing:-4px;gap:1px}
+span,small{color:#8055dd}
+.pill{border:1.7px solid #19171e;padding:11px 21px;border-radius:40px;font-size:16px}
+.pill:hover,.primary{background:#19171e;color:white;transform:translateY(-2px)}
+.primary:hover{background:#6941be}
+.hero{display:grid;grid-template-columns:46% 54%;align-items:center;min-height:clamp(660px,81svh,900px);padding:64px 0;animation:enter .65s ease-out}
+.intro{font-size:clamp(22px,2vw,30px);font-weight:750}
+.intro span{font-size:1.25em;transform-origin:80% 90%;animation:wave .32s alternate 4}
+h1{font-size:clamp(76px,10vw,142px);letter-spacing:-.085em;line-height:.88;margin:22px 0 30px -.05em}
+.role{font-size:clamp(22px,2.35vw,34px);letter-spacing:-.05em;margin:0 0 8px}
+.location{color:#54515b;gap:6px}
+.actions{margin-top:36px;gap:16px}
+.actions a{padding:15px 24px}
+.primary{transform:none;background:#bca5ff;color:inherit;box-shadow:3px 4px #19171e}
+.primary:hover{color:white}
+.computer{padding:0;border:0;background:radial-gradient(#cec6dc 1px,transparent 1.4px) center/19px 19px;cursor:pointer;border-radius:38%;transition:transform .3s}
+.computer svg{display:block;width:100%;overflow:visible}
+.computer:hover{transform:rotate(-2deg) translateY(-5px)}
+.face{animation:enter .3s}
+.stars{animation:float 2s ease-in-out 2 alternate}
+@keyframes enter{from{opacity:0;translate:0 14px}}
+@keyframes wave{to{rotate:25deg}}
+@keyframes float{to{translate:0 -10px}}
+section+section{border-top:1px solid;padding:70px 0}
+h2{font-size:clamp(42px,6vw,80px);letter-spacing:-.07em;margin:0 0 40px}
+details{border-top:1px solid #aaa6ae}
+summary{font-size:clamp(24px,3vw,44px);letter-spacing:-.05em;padding:25px 0;gap:3vw;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:#6941be}
+em,small{font:600 16px 'Manrope Variable';letter-spacing:0}
+small{color:#6741af}
+em{margin-left:auto}
+details[open] summary svg{transform:rotate(45deg)}
+.project{display:flex;gap:6%;padding-bottom:40px;align-items:center;animation:enter .35s}
+img{width:53%;border-radius:16px;border:1px solid}
+p{max-width:65ch;line-height:1.7;font-size:clamp(18px,1.5vw,22px)}
+h3{margin-bottom:6px}
+footer{margin-top:70px;font-size:15px}
+footer a:last-child{margin-left:auto}
+:focus-visible{outline:3px solid #6436c6;outline-offset:5px}
+@media(max-width:900px){
+.actions a{padding:13px;font-size:14px}
+.hero{min-height:550px}
+}
+@media(max-width:760px){
+body{width:90%}
+header{height:76px}
+nav{gap:3vw;font-size:14px}
+nav .pill{padding:8px;font-size:13px;gap:2px}
+.logo{font-size:28px}
+.hero{grid-template-columns:100%;padding:48px 0 24px}
+h1{font-size:min(21vw,114px)}
+.computer{width:min(100%,460px);margin:28px auto 0}
+.actions{margin-top:26px}
+.project{display:block}
+img{width:100%;margin-top:18px}
+em{display:none}
+summary svg{margin-left:auto}
+section+section{padding:44px 0}
+footer{gap:14px;font-size:14px}
+}
+@media(max-width:380px){nav{font-size:12px}nav svg{display:none}.actions{gap:8px}.actions a{padding:10px}#contact>a{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.computer:hover{transform:none}}
+
