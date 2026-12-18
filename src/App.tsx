@@ -31,10 +31,11 @@ export default function App(){
  {!i&&<img src={new URL('./assets/Regent.png',import.meta.url).href} alt="Regent College homepage"/>}</div>
  </details>)}</section>
  <section id="about"><h2>About me<span>.</span></h2>
- <p>I’m a developer based in Vancouver. I work across the stack, from responsive React interfaces to Node.js APIs and content management systems. I studied computer science and statistics at the University of Toronto.</p>
+ <p>I’m a full-stack web developer based in Vancouver with over three years of experience designing, building, and maintaining websites and web applications.</p>
+ <p>I work with JavaScript, React, and Node.js to build everything from custom interface components to backend APIs. I also migrate sites between content management systems and make sure layouts work well across screen sizes. I use AI tools to speed up repetitive development tasks.</p>
  <h3>Regent College · Web Developer</h3>September 2024 – Present
  <h3>Oracle · Software Developer</h3>May 2021 – April 2022
- <p>At Oracle, I built drag-and-drop interactions in React and wrote over 60 unit and integration tests with Jest.</p></section>
+ </section>
  <section id="contact"><h2>Get in touch<span>.</span></h2>
  <a href="mailto:william.chau715@gmail.com"><Mail/>william.chau715@gmail.com</a>
  <footer><a href="https://github.com/williamchau123">GitHub ↗</a><a href="https://www.linkedin.com/in/william-chau-798b44193/">LinkedIn ↗</a><a href="#home">Back to top ↑</a></footer></section>
